@@ -1,0 +1,17 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use BlackCat\Performance\PerfRunner;
+use Psr\Log\NullLogger;
+
+$scenario = $argv[1] ?? __DIR__ . '/../../blackcat-simulator/scenarios/basic.json';
+if (!is_file($scenario)) {
+    fwrite(STDERR, "Scenario not found: {$scenario}\n");
+    exit(1);
+}
+$runner = new PerfRunner(new NullLogger());
+$result = $runner->run($scenario);
+printf("Scenario %s took %.3f seconds\n", $result['scenario'], $result['duration']);
